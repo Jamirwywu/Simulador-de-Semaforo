@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Simulador de Semáforo</title>
+</head>
+<body>
+    <main class="container">
+        <h1>Simulador de Semáforo</h1>
+
+        <div class="sim-wrap">
+            <!-- Semáforo -->
+            <div class="semaforo" id="semaforo">
+                <div class="luz red" id="red"></div>
+                <div class="luz yellow" id="yellow"></div>
+                <div class="luz green" id="green"></div>
+            </div>
+
+            <!-- Panel lateral -->
+            <div class="side-panel">
+                <div class="row">
+                    <label for="tiempoRojo">Segundos Rojo:</label>
+                    <input type="number" id="tiempoRojo" min="1" value="5">
+                </div>
+                <div class="row">
+                    <label for="tiempoAmarillo">Segundos Amarillo:</label>
+                    <input type="number" id="tiempoAmarillo" min="1" value="2">
+                </div>
+                <div class="row">
+                    <label for="tiempoVerde">Segundos Verde:</label>
+                    <input type="number" id="tiempoVerde" min="1" value="5">
+                </div>
+
+                <div class="contador">
+                    <p>Tiempo restante:</p>
+                    <div id="contador">0</div>
+                </div>
+
+                <div class="row">
+                    <button id="startBtn">Iniciar</button>
+                    <button id="stopBtn" class="secondary">Detener</button>
+                    <button id="stepBtn" class="secondary">Siguiente</button>
+                    <button id="resetBtn" class="danger">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carretera y carro -->
+        <div class="road-container">
+            <div class="road">
+                <!-- Cruce peatonal -->
+                <div class="crosswalk"></div>
+
+                <!-- Carro -->
+                <div class="car" id="car"></div>
+            </div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

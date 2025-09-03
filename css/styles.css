@@ -1,0 +1,223 @@
+/* === Estilos generales === */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* === Layout principal === */
+.sim-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* === Semáforo === */
+.semaforo {
+    background-color: #ebcb19;
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100px;
+}
+
+.luz {
+    width: 60px;
+    height: 60px;
+    background-color: #555;
+    border-radius: 50%;
+    margin: auto;
+    box-shadow: inset 0 0 10px #000;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.luz.active {
+    opacity: 1;
+    box-shadow: 0 0 20px 5px rgba(255,255,255,0.6);
+}
+
+.red.active {
+    background-color: red;
+}
+.yellow.active {
+    background-color: rgb(250, 133, 23);
+}
+.green.active {
+    background-color: green;
+}
+
+/* === Panel lateral === */
+.side-panel {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    min-width: 200px;
+}
+
+.side-panel .row {
+    margin-bottom: 15px;
+}
+
+.side-panel label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.side-panel input {
+    width: 100%;
+    padding: 5px;
+    font-size: 16px;
+}
+
+/* === Contador === */
+.contador {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#contador {
+    font-size: 2em;
+    font-weight: bold;
+    background: #222;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* === Botones === */
+button {
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.secondary {
+    background-color: #6c757d;
+}
+
+.secondary:hover {
+    background-color: #565e64;
+}
+
+.danger {
+    background-color: #dc3545;
+}
+
+.danger:hover {
+    background-color: #a71d2a;
+}
+
+/* === Carretera === */
+.road-container {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.road {
+    position: relative;
+    width: 600px;
+    height: 80px;
+    background-color: #555;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* === Línea blanca discontinua en el centro de la carretera === */
+.road::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+        to right,
+        white 0,
+        white 20px,
+        transparent 40px,
+        transparent 80px
+    );
+    transform: translateY(-50%);
+    opacity: 0.8;
+}
+
+/* === Cruce peatonal frente al semáforo === */
+.crosswalk {
+    position: absolute;
+    left: 550px; /* Ajusta según la posición del semáforo */
+    top: 0;
+    width: 50px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0,
+        white 20px,
+        transparent 15px,
+        transparent 30px
+    );
+    opacity: 0.9;
+}
+
+/* === Carro === */
+#car {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 60px;
+    height: 30px;
+    background-color: #0e11e6;
+    border-radius: 5px;
+    box-shadow: 0 0 5px black;
+
+    /* “techo” del auto */
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* ruedas */
+#car::before,
+#car::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    width: 15px;
+    height: 15px;
+    background: black;
+    border-radius: 50%;
+}
+
+#car::before {
+    left: 5px;
+}
+
+#car::after {
+    right: 5px;
+}
